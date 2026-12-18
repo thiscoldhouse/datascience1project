@@ -270,13 +270,13 @@ def make_graph3(community=1432, fig=None, ax=None):
         legend=False,
         lw=3
     )
-    
+    ax.set_ylim(bottom=0)
     ax.annotate(
         reformat_title(papers[0].title, n=2),
         xy=(papers[0].year, len([
             p for p in papers if p.year==papers[0].year
         ])),
-        xytext=(-8, 185),
+        xytext=(0, -100),
         textcoords='offset points',
         arrowprops=dict(arrowstyle='->', color=before_color),
         fontsize=9,
@@ -287,7 +287,7 @@ def make_graph3(community=1432, fig=None, ax=None):
         xy=(papers[10].year, len([
             p for p in papers if p.year==papers[10].year
         ])),
-        xytext=(-20, 100),
+        xytext=(-20, 80),
         textcoords='offset points',
         arrowprops=dict(arrowstyle='->', color=before_color),
         fontsize=9,
@@ -310,7 +310,7 @@ def make_graph3(community=1432, fig=None, ax=None):
         xy=(papers[30].year, len([
             p for p in papers if p.year==papers[30].year
         ])),
-        xytext=(125, -50),
+        xytext=(50, -150),
         textcoords='offset points',
         arrowprops=dict(arrowstyle='->', color=before_color),
         fontsize=9,
@@ -321,7 +321,7 @@ def make_graph3(community=1432, fig=None, ax=None):
         xy=(papers[-100].year, len([
             p for p in papers if p.year==papers[-100].year
         ])),
-        xytext=(-60, 20),
+        xytext=(-10, 10),
         textcoords='offset points',
         arrowprops=dict(arrowstyle='->', color=before_color),
         fontsize=9,
@@ -332,7 +332,7 @@ def make_graph3(community=1432, fig=None, ax=None):
         xy=(papers[-90].year, len([
             p for p in papers if p.year==papers[-90].year
         ])),
-        xytext=(40, -5),
+        xytext=(-30, -50),
         textcoords='offset points',
         arrowprops=dict(arrowstyle='->', color=before_color),
         fontsize=9,
@@ -488,29 +488,30 @@ def make_graph4(community=6075, fig=None, ax=None):
 
     
 if __name__ == '__main__':
-    # ## for big plot
-    # fig, axes = plt.subplots(2, 2, figsize=(12, 11))
-    # fig.patch.set_facecolor(background_color)
-    # make_graph1(fig=fig, ax=axes[0][0])
-    # make_graph2(fig=fig, ax=axes[0][1])
-    # make_graph3(fig=fig, ax=axes[1][0])
-    # make_graph4(fig=fig, ax=axes[1][1])
-    # make_graph1()
-    # plt.tight_layout(h_pad=2.0)
-    # fig.savefig('output/one-offs.pdf')
+    ## for big plot
+    fig, axes = plt.subplots(2, 2, figsize=(12, 11))
+    fig.patch.set_facecolor(background_color)
+    make_graph1(fig=fig, ax=axes[0][0])
+    make_graph2(fig=fig, ax=axes[0][1])
+    make_graph3(fig=fig, ax=axes[1][0])
+    make_graph4(fig=fig, ax=axes[1][1])
+    make_graph1()
+    plt.tight_layout(h_pad=2.0)
+    fig.savefig('output/one-offs.pdf')
 
     ## for big vertical plot
-    fig, axes = plt.subplots(3, 1, figsize=(6,16))
-    [
-        ax.xaxis.set_major_locator(MultipleLocator(2))
-        for ax in axes
-    ]    
-    fig.patch.set_facecolor(background_color)
-    make_graph1(fig=fig, ax=axes[0])
-    make_graph2(fig=fig, ax=axes[1])
-    make_graph3(fig=fig, ax=axes[2])
-    plt.tight_layout()
-    fig.savefig('output/one-offs-vertical.pdf')
+    # fig, axes = plt.subplots(3, 1, figsize=(6,16))
+    # [
+    #     ax.xaxis.set_major_locator(MultipleLocator(2))
+    #     for ax in axes
+    # ]    
+    # fig.patch.set_facecolor(background_color)
+    # make_graph1(fig=fig, ax=axes[0])
+    # make_graph2(fig=fig, ax=axes[1])
+    # make_graph3(fig=fig, ax=axes[2])
+    
+    # plt.tight_layout()
+    # fig.savefig('output/one-offs-vertical.pdf')
 
     # # for individual plots    
     # fig, ax = plt.subplots(figsize=(7,6))

@@ -5,10 +5,11 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import matplotlib as mpl
 mpl.rcParams.update({'font.size': 14})
-from sqlalchemy import create_engine, desc, func
+from sqlalchemy import create_engine, desc, func, text
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.sql import functions
 from sklearn.feature_extraction.text import TfidfVectorizer
+import random
 
 import make_tfidf_tables 
 import numpy as np
@@ -21,7 +22,9 @@ from config import(
     n_terms_for_table as n_terms,
     N_INITIAL_COMMUNITIES,
     N_TFIDF_LABEL,
-    colors,
+    extra_colors,
+    before_color,
+    after_color,
     MIN_COMMUNITY_PAPERS,
     tables_dests,
     graph_dests,
@@ -45,6 +48,38 @@ engine = create_engine(
 )
 SessionFactory = sessionmaker(bind=engine)
 
+
+def generate_color_map(terms, column):
+    color_map_for_authorship_community = {
+        'pertinent symbolic': extra_colors[1],
+        'business organizations': extra_colors[2],
+        'multimodal': extra_colors[3],
+        'ethical': before_color,
+        'democracy': after_color,
+        'claim': extra_colors[4]
+    }
+    loftus_community_for_citation = 'subthemes'
+    colors = []
+    if column == 'citation_community':
+        for i, term in enumerate(terms):
+            if term == loftus_community_for_citation:
+                colors.append(before_color)
+            else:
+                colors.append(extra_colors[i%len(extra_colors)])
+    elif column == 'community':
+        # authorship
+        for i, term in enumerate(terms):
+            colors.append(
+                color_map_for_authorship_community.get(
+                    term,
+                    extra_colors[i%len(extra_colors)]
+                )
+            )
+    else:
+        raise ValueError()
+
+    return colors
+        
 
 def cleanup():
     """Must be run the first time that networks are made"""
@@ -162,15 +197,8 @@ def make_graph(
     #     label_papers_by_community()
         
     session = SessionFactory()
-    papers = pd.DataFrame(
-        session.query(
-            getattr(Paper, community_col),
-            Paper.year
-        ).all()
-    )
-    papers.columns = ('community', 'year')
-    years = papers['year'].unique()
-    
+    years = session.execute(text('select distinct year from paper'))
+    years = [y[0] for y in years]
     communities = []
     for year in years:
         annual_comm = (
@@ -185,7 +213,8 @@ def make_graph(
             ).
             order_by(
                 desc(functions.count(Paper.doi)),
-            )
+            ).
+            limit(100)
         ).all()
         communities.extend([
             c[0] for c in annual_comm[:top_n]
@@ -193,10 +222,17 @@ def make_graph(
         
     communities = list(set(communities))
     data = {}
-    papers = session.query(
-        getattr(Paper, community_col),
-        Paper.year
-    ).filter(getattr(Paper, community_col).in_(communities)).all()
+    papers = (
+        session.query(
+            getattr(Paper, community_col),
+            Paper.year
+        ).
+        filter(
+            getattr(Paper, community_col).
+            in_(communities)
+        )
+    ).all()
+    
     df = pd.DataFrame(papers)
     df.columns = ('community', 'year')
 
@@ -216,10 +252,12 @@ def make_graph(
             for community in communities
         })
     )
+    terms = []
     for i, column in enumerate(plotdf.columns):
         if column not in communities:
             del plotdf[column]
         else:
+            terms.append(community_to_tfidf[column][0])
             new_name =': '.join(
                 (
                     str(int(plotdf.columns[i])),
@@ -236,18 +274,18 @@ def make_graph(
                 inplace=True
             )
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 6))
-    ax = axes[0]
+    fig, ax = plt.subplots(figsize=(6,6))
     fig.patch.set_facecolor(background_color)
     plotdf.plot(        
         kind="area",
         stacked=True,
-        color=colors,
+        color=generate_color_map(terms, community_col),
         ax=ax,
         xlabel='Year',
-        ylabel='# of papers',
+        ylabel='Number of papers',
     )
-
+    ax = config_ax(ax)
+    fig.savefig(f'output/{community_col}_communities_1.pdf')
     tables = []
     tfidf_table = pd.DataFrame({
         'Community': [
@@ -326,7 +364,8 @@ def make_graph(
                          ngram_finder=find_trigrams)
     )
 
-    ax = axes[1]
+    
+    fig, ax = plt.subplots(figsize=(6,6))
     fig.patch.set_facecolor(background_color)
 
     plotdf = df.groupby('year').apply(
@@ -335,10 +374,12 @@ def make_graph(
             for community in communities
         })
     )
+    terms = []
     for i, column in enumerate(plotdf.columns):
         if column not in communities:
             del plotdf[column]
         else:
+            terms.append(community_to_tfidf[column][0])
             new_name =': '.join(
                 (
                     str(int(plotdf.columns[i])),
@@ -358,48 +399,17 @@ def make_graph(
     plotdf.plot(        
         kind="area",
         stacked=True,
-        color=colors,
+        color=generate_color_map(terms, community_col),
         ax=ax,
         xlabel='Year',
-        ylabel='# of papers',
+        ylabel='Number of papers',
         
     )
+    ax = config_ax(ax)
+    fig.savefig(f'output/{community_col}_communities_2.pdf')
 
-    labels = (
-        'a) Top 2 communities of each year',
-        'b) Top 10 communities of 2023'
-    )
-    for i, ax in enumerate(axes):
-        # ax.xaxis.label.set_fontsize(22)
-        # ax.yaxis.label.set_fontsize(22)
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        ax.set_facecolor(background_color)
-        ax.tick_params(colors=text_color)
-        ax.xaxis.label.set_color(text_color)
-        ax.yaxis.label.set_color(text_color)
-        leg = ax.get_legend()
-        leg.get_frame().set_facecolor(background_color)
-        leg.get_frame().set_edgecolor(background_color)
-        leg.get_frame().set_edgecolor(background_color)
-        leg.get_frame().set_alpha(0)
-        for text in leg.get_texts():
-            text.set_color(text_color)
-            text.set_fontsize(12)
-        for spine in ax.spines.values():
-            spine.set_color(text_color)
-
-        ax.set_xlabel("Year", fontsize=14)
-        ax.set_ylabel("# of Papers", fontsize=14)
-        ax.tick_params(labelsize=14)
-        ax.text(
-            -0.1, 1.1, labels[i], transform=ax.transAxes,
-            fontsize=14, fontweight='bold', va='top'
-        )
-
-    plt.tight_layout()
-    fig.savefig(f'output/both-communities-{community_col}.pdf') 
     
+    # ==== tfidf tables ==== #
     
     tfidf_table = pd.DataFrame({
         'Community': [
@@ -438,6 +448,30 @@ def make_graph(
         nterms=7
     )
 
+def config_ax(ax):
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.set_facecolor(background_color)
+    ax.tick_params(colors=text_color)
+    ax.xaxis.label.set_color(text_color)
+    ax.yaxis.label.set_color(text_color)
+    handles, labels = ax.get_legend_handles_labels()
+    ax.legend(handles[::-1], labels[::-1])    
+    leg = ax.get_legend()    
+    leg.get_frame().set_facecolor(background_color)
+    leg.get_frame().set_edgecolor(background_color)
+    leg.get_frame().set_edgecolor(background_color)
+    leg.get_frame().set_alpha(0)
+    for text in leg.get_texts():
+        text.set_color(text_color)
+        text.set_fontsize(12)
+    for spine in ax.spines.values():
+        spine.set_color(text_color)
+
+    ax.set_xlabel("Year", fontsize=14)
+    ax.set_ylabel("# of Papers", fontsize=14)
+    ax.tick_params(labelsize=14)
+    return ax
 
 def community_ngrams(community_col='community', ngram_finder=None):
     if ngram_finder is None:
@@ -488,8 +522,12 @@ def label_papers_by_citation_community(resolution=RESOLUTION):
         G.add_edge(
             citation.citing_paper_doi,
             citation.cited_paper_doi
-        )
-                           
+        )fg
+
+
+
+
+        
     communities = nx.algorithms.community.louvain_communities(   
         G,
         resolution=resolution

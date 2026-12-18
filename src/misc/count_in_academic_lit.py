@@ -51,19 +51,19 @@ def main():
     leg.get_frame().set_facecolor(background_color) 
     leg.get_frame().set_edgecolor(before_color)
 
-    ax.annotate(
-        "Not zero!",
-        xy=(2011, 120),
-        xytext=(0, 100),
-        textcoords='offset points',
-        arrowprops=dict(arrowstyle='->', color=before_color),
-        fontsize=14,
-        color=text_color
-    )
+    # ax.annotate(
+    #     "Not zero!",
+    #     xy=(2011, 120),
+    #     xytext=(0, 100),
+    #     textcoords='offset points',
+    #     arrowprops=dict(arrowstyle='->', color=before_color),
+    #     fontsize=14,
+    #     color=text_color
+    # )
 
 
     plt.xticks(rotation=45)
-    plt.savefig('output/count_in_lit.pdf')
+    plt.savefig('output/count_in_lit_no_annotation.pdf')
 
 if __name__ == '__main__':
     main()
