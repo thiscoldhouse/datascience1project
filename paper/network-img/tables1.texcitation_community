@@ -1,0 +1,16 @@
+\begin{tabular}{rl}
+\toprule
+Community & TF-IDF (unigram-trigram) \\
+\midrule
+5537 & curiosity purpose, purpose abstract, strength curiosity, curiosity, strength, purpose, abstract available, abstract, available \\
+1602 & edited volume, new environment, edited, pedagogical, environment, volume, education, abundance including, addressed chapters, adds growing, age philosophical, algorithmic manipulations, book adds, chapters contribute, contextualizing problem, contributions across, democracies uniquely, democracy everyday, digital life, distinctive educational \\
+3 & subthemes, health, social media, media public, social, public, media, caused infectious, crises caused, surveillance monitoring, role social, individual users, disease, public health, government health, within, review, health crises, disease control, infectious disease \\
+3973 & clustering coefficient, coefficient, network, real social, clustering, degree, third group, users, 19 policies, co, real, retweets, mexico, kinds, debates, directed, group, twitter, bots, networks \\
+647 & elderly, conversational companion, elderly people, loneliness social, chatgpt, companionship, companion, loneliness, system, conversational, social isolation, isolation, acknowledge limitations, affecting physical, based companionship, biases consider, companion elderly, companion system, companionship elderly, companionship help \\
+4061 & alcohol, evidence informed, alcohol harms, alcohol marketing, alcohol policies, david goliath, goliath, health, david, evidence, policy, global, corporations, informed, competition, corporate, public, commercial, harms, global health \\
+1714 & learners, stacking ensemble, ensemble, ensemble method, stacking, quickly, performance, hindi, rf, across social, machine, fake, news, day, learning, carried, also gets, carried english, carried experiments, closer rf \\
+4667 & citizen journalism, journalism, citizen, journalistic, la, achieving new, actions citizens, analysis allows, archaic obsolete, century without, citizens diversified, citizens undermines, ciudadano, ciudadano desde, competences social, concept citizen, confianza concept, consolidation initial, controversy questioned, corresponds even \\
+4637 & matters behavioral, perpetuates stigma, stigma abstract, health perpetuates, language matters, behavioral health, perpetuates, matters, behavioral, stigma, language, abstract available, abstract, available, health \\
+4062 & query, retriever, co search, ranker, retrieval, abstractive, abstractive summarization, semantic, related publications, search, covid, summarization, document, question answering, module, keyword, answering, covid 19, 19, answers \\
+\bottomrule
+\end{tabular}
