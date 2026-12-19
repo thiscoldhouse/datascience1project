@@ -222,18 +222,23 @@ In the early 2000s, public health practitioners become interested in ``infodemio
 
 Finally, in the 2020s, as we show in Section~\ref{results}, we have a new usage of misinformation, one focused on social media, and one that has entered into popular consciousness (e.g., see Figure~\ref{fig:twitter}). It is not new that people say things that are not true, whether on social media or otherwise. That people often believe these things, both to our individual and collective detriments, is similarly unsurprising. In the 2020s, however, in both formal and informal settings, we have described this phenomenon as misinformation in a specific yet broadly applicable sense. 
 
-Previous work shows, either implicitly or explicitly, that the paradigm dates to roughly 2016, and that its existence is intertwined with the rise of social media~\cite{broda_misinformation_2024,donovan_express_2025}. Some argue this point in a critique of the paradigm~\cite{miro-llinares_misinformation_2023}. These accounts tend to begin with a general statement on the vast history of people saying and believing untrue things. They often cite technological upheavals in media as important factors, then specifically turn their focus to social media. 
+Previous work shows, either implicitly or explicitly, that the paradigm dates to roughly 2016, and that its existence is intertwined with the rise of social media~\cite{broda_misinformation_2024,donovan_express_2025}. Some argue this point in a critique of the paradigm~\cite{miro-llinares_misinformation_2023}. These accounts tend to begin with a general statement on the vast history of people saying and believing untrue things. They often cite technological upheavals in media as important factors, then specifically turn their focus to social media. Very few if any papers discuss the history of the term misinformation, or its past association to the Satanic panic, with its many striking parallels to post-2016.
 
-Here, by analyzing academic papers published between 1970 and 2023 with the keyword ``misinformation'' in their metadata, we identify pre-2016 linguistic patterns unaccounted for in these histories~\cite{broda_misinformation_2024,donovan_express_2025}, and we connect these patterns to the research on the misinformation effect. We argue that post-2016 misinformation research owes more to this lineage than is generally acknowledged. 
+In this paper, by analyzing academic papers published between 1970 and 2023 with the keyword ``misinformation'' in their metadata, we identify pre-2016 linguistic patterns unaccounted for in these histories~\cite{broda_misinformation_2024,donovan_express_2025}, and we connect these patterns to the research on the misinformation effect. We argue that post-2016 misinformation research owes more to this lineage than is generally acknowledged. Our argument is not that post-2016 misinformation descended exclusively from this research. As we have already seen in this introduction, misinformation is a broad, interdisciplinary concept. Instead, we show that the misinformation effect research of the 1980s has largely been folded the post-2016 misinformation paradigm, and, through its incorporation, has influenced other misinformation scholars. 
 
-We conclude by noting the parallels between the misinformation effect research of the 1980s and that of the 2020s. Both came about in moments of mass panic about evil forces doing harm to children, fueled by a changing media and political context. We are by no means the first to note the historical parallels between Qanon and the Satanic panic, and we are much indebted to prior scholarship and journalism on this issue. Our contribution is to note that, just as~\citet{hearst_qanon_2022} finds that modern conspiricism has roots in the Satanic panic, so too can we trace the modern scientific response back to that of the 1980s. 
+We conclude by noting the parallels between the misinformation effect research of the 1980s and the misinformation research of the 2020s. Both came about in moments of mass panic about evil forces doing harm to children, fueled by a changing media and political context. We are by no means the first to note the historical parallels between Qanon and the Satanic panic, and we are much indebted to prior scholarship and journalism on this issue. Our contribution is to note that, just as~\citet{hearst_qanon_2022} finds that current conspiricism has roots in the Satanic panic, so too can we trace pieces of the scientific response back to that of the 1980s. 
 
-To many of the field's most cited authors, especially those working in the tradition of the misinformation effect, this history is presumably well-known. We hope that, by making this history more explicit, we can add context to existing histories and literature reviews, and that, with this context, the scientific community can better navigate its own cultural authority in these moments of epistemic struggle.
+To many of the field's most cited authors, especially those working in the tradition of the misinformation effect, this history is presumably well-known. By making this history more explicit, we can add context to existing histories and literature reviews. We hope that this context will expand misinformation research's understanding of the phenomenon it hopes to understand.
 
 
 \section{Data and Methods}
 
 Our primary database is a Scopus~\cite{scopus} export of all papers with ``misinformation'' in any metadata field from 1970--2023. We supplemented that with the Open Citations API~\cite{opencitations}.
+
+\subsection{Citations}
+\label{sec:citations}
+
+We collect citations entirely within our database, i.e., a paper in our database citing another paper in our database, and calculate the most cited authors.
 
 \subsection{Term Frequency}
 
@@ -253,7 +258,7 @@ When tokenizing, we kept bigrams that occur together more than 100 times as a si
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{misc-img/zipf.pdf}
-\caption{The size of each community plotted against its rank, where rank=1 is the biggest community. We removed all communities containing only a single paper.}
+\caption{The size of each community plotted against its rank, where $\text{rank}=1$ is the biggest community. We removed all communities containing only a single paper.}
 \label{fig:zipf}
 \end{figure}
 
@@ -291,12 +296,11 @@ Our community labels represent a community of papers linked by common authors, n
 Our algorithm labeled 8033 distinct communities. Figure~\ref{fig:zipf} shows the distribution of sizes of communities. 6797 are communities of just one paper, and the average number of papers in a community is 1.66.
 
 
+
 \section{Results}
 \label{results}
 
-
 After 2016, there is an explosion of the use of the word ``misinformation'' in academic literature. In 2011, there were only 118 papers containing the term anywhere in their metadata. In 2023, there were 3380, or 28 times as many, and the post-2016 corpus contains 20 times as many papers as the pre-2016 one.
-
 
 Looking at terms with the largest absolute frequency shift (Figure \ref{fig:tf}), the post-2016 words are those that we, writing in 2026, expect to find in misinformation literature, like ``social media,'' ``pandemic,'' ``fake news,'' etc. As discussed in our introduction, these findings on the post-2016 explosion, as well as the topics of study (e.g., social media and the pandemic), are similar to those found in literature reviews~\cite{broda_misinformation_2024}, histories of misinformation~\cite{donovan_express_2025}, and academic summaries~\cite{posetti_short_2018} of the misinformation literature.
 
@@ -310,6 +314,11 @@ Using the author network communities (Section~\ref{sec:authorship}), we take the
 \label{fig:backcasting}
 \end{figure}
 
+\begin{figure}[htbp!]
+  \includegraphics[width=\linewidth]{citations-img/zipf.pdf}
+\caption{Plotting the rank of each author against their citation count. As discussed in Section~\ref{sec:citation}, this is a count of citations entirely within our database, i.e., both the citing paper and cited paper must be in our data. Loftus is ranked 32 out of 10904, or in the top .3\%.}
+\label{fig:authzipf}
+  \end{figure}
 
 Most summaries of the field tell its history as shown in Figure~\ref{fig:backcasting}: They look at the most prominent strains of research in the 2020s, then trace them back to their origin. Their analyses then flow from there. As a result, some histories explicitly define their inquiry to start with social media, defining a concept like ``misinformation-at-scale''~\cite{donovan_express_2025}. This commonly-employed nihilogony ignores the several strands of research the post-2016 paradigm ties together, and it cannot explain the pre-2016 terms in Figure~\ref{fig:tf} (memory, women, patients, etc.).
 
@@ -326,7 +335,7 @@ Most summaries of the field tell its history as shown in Figure~\ref{fig:backcas
 \end{figure*}
 
 
-Instead of looking at the biggest communities of 2023 back through time, we can also take the two biggest ones of every year and plot those through time. We do this in Figure~\ref{fig:communities}. Here, in both networks, we find a single community that stretches back to much before 2016, community \#1432 or \#3. These two communities in the two different networks have slightly different compositions, but they have a 72\% overlap, so we will treat them as functionally the same community, which, from now on, we will refer to as the ``Loftus community,'' after its most cited author.
+Instead of looking at the biggest communities of 2023 back through time, we can also take the two biggest ones of every year and plot those through time. We do this in Figure~\ref{fig:communities}. Here, in both networks, we find a single community that stretches back to much before 2016, community \#1432 or \#3. These two communities in the two different networks have slightly different compositions, but they have a 72\% overlap, so we will treat them as functionally the same community, which, from now on, we will refer to as the ``Loftus community,'' after its most cited author (in general, but not within our database).
 
 The Loftus community is papers associated the aforementioned misinformation effect (see Section~\ref{intro}). It maintains a steady size across these years, even as topics like ``fake news'' and ``covid'' rose in popularity and prominence around it. These papers primarily work in psychology, with a particular focus on the effects of misinformation on memory. ~\citet{otgaar_protecting_2020}, in a paper titled ``Protecting Against Misinformation: Examining the Effect of Empirically Based Investigative Interviewing on Misinformation Reporting,'' published in \textit{Journal for Police and Criminal Psychology}, gives us a typical example:
 
@@ -358,8 +367,8 @@ Figure~\ref{fig:examples} shows four communities of papers, each of which, save 
 1096 & David G. Rand & Information Science, Marketing, and Psychology, Cornell University \\
 1093 & Gordon Pennycook & Associate Professor of Psychology* \\
 1034 & Emily Vraga & School of Journalism and Mass Communication*, University of Minnesota \\
-955 & Walter Quattrociocchi & Associate Professor in Computer Science. \\
-917 & Antonio Scala & Research Director, CNR-ISC Uos "La Sapienza" \\
+955 & Walter Quattrociocchi & Associate Professor in Computer Science \\
+917 & Antonio Scala & Research Director at the Institute for Complex Systems of the National Research Council of Italy* \\
 837 & Sander van der Linden & Professor of Social Psychology in Society, Department of Psychology, University of Cambridge \\
 815 & Leticia Bode & Professor, Communication, Culture, and Technology*, Georgetown University \\
 \hline
@@ -368,10 +377,11 @@ Figure~\ref{fig:examples} shows four communities of papers, each of which, save 
 \label{tab:mostcitedauthors}
 \end{table}
 
-We can also see the influence of Psychology more generally by looking at the affiliations of the ten most cited authors in Table~\ref{tab:mostcitedauthors}. Six of the ten are professors of Psychology (or a roughly synonymous field, like Behavioral Change). Despite Computer Science and Psychology journals accounting for roughly a quarter of misinformation publication~\cite{broda_misinformation_2024,donovan_express_2025}, Psychology dominates this list. We discuss this further in Section~\ref{discussion}.
-
-Table~\ref{table:citations} contains a selection of papers outside the Loftus community citing papers within it. Loftus commmunity papers tend to concern themselves primarily with the individual, cognitive effects of having heard misinformation, whereas post-2016 misinformation researchers might more typically focus on how it circulates in social media. These are complimentary views, often examining identical phenomena from slightly different perspectives. Sometimes, they fuse entirely, as in ``Aging in an Era of Fake News,'' which examines the susceptibility of older adults to misinformation on social media~\cite{brashierAgingEraFake2020}.
-
+\begin{table}[htbp]
+  \input{img/1432.tex}
+\caption{A selection of papers in the Loftus Community that show the increasing fusion of post-2016 misinformation paradigm with the ``misinformation effect'' one.}
+\label{table:1432}
+\end{table}
 
 \begin{table*}[htbp]
   \small
@@ -385,9 +395,30 @@ n example of citations flowing from outside the Loftus community papers ``source
 
 Despite some minor differences, the varying conceptions of misinformation are, by and large, complimentary, allowing for bridging concepts. They are often, for example, interested in the efficacy of different techniques for stopping people from believing misinformation~\cite{hymanMisinformationWorldviewsPosttruth2017}, or of ``prebunking''/``inoculating against misinformation'' (as the examples in Table~\ref{table:citations} call it). In papers like  ``Nevertheless, Partisanship Persisted: Fake News Warnings Help Briefly, but Bias Returns with Time''~\cite{gradyNeverthelessPartisanshipPersisted2021}'s and  ``False Memories for Fake News During Ireland's Abortion Referendum''~\cite{murphyFalseMemoriesFake2019}'s (both co-authored by Loftus), we see research that comfortably fuses the concerns of post-2016 misinformation paradigm of fake news and bias with the older focus on the cognitive effects of the misinformation. 
 
-Post-2016 misinformation research has studied the effects of fake news on memory or belief formation enough that there is at least one literature review on that specific subtopic~\cite{faedda_fake_2024}.  
+We can also see the influence of Psychology on misinformation more generally by looking at the affiliations of the ten most cited authors of the 10904 in our database (Table~\ref{tab:mostcitedauthors}). Six of the ten are professors of Psychology (or a roughly synonymous field, like Behavioral Change). Despite Computer Science and Psychology journals accounting for roughly a quarter of misinformation publication~\cite{broda_misinformation_2024,donovan_express_2025}, Psychology dominates this list. We discuss this further in Section~\ref{discussion}. For an expanded view of that same data, Figure~\ref{fig:authzipf} shows the citations of the authors in our database plotted against their rank, with the most cited author ranked first. There are 10904 authors in our database. 
 
-We can also detect signs of these more diffuse indicators of influence in our database, where we find 157 papers matching the regex \texttt{.*[ -]formation.*}, the majority of which are discussing ``belief formation,'' ``opinion formation,'' etc. Of these, only ten are from the Loftus community, suggesting conceptual ties that extend beyond what the citation flows might show.
+Table~\ref{table:citations} contains a selection of papers outside the Loftus community citing papers within it. Loftus commmunity papers tend to frame research questions around individual, cognitive effects of having heard misinformation, whereas post-2016 misinformation researchers might more typically focus on how it circulates in social media. These are complimentary views, often examining identical phenomena from slightly different perspectives. Often, they fuse entirely, as in ``Aging in an Era of Fake News,'' which examines the susceptibility of older adults to misinformation on social media~\cite{brashierAgingEraFake2020}. In fact, post-2016 misinformation research has studied the effects of fake news on memory or belief formation enough that there is at least one literature review on the topic~\cite{schincariol_fake_2024}:
+
+\begin{quote}
+Fake news can affect people in negative ways. A recent line of research has demonstrated that when people are exposed to fake news they can form false memories for the events depicted in the news stories. We conducted a meta-analysis to obtain an estimate of the average rate of false memories elicited by fake news. 
+\end{quote}
+
+
+Similarly, other literature reviews explicit link the concepts. As \citet{ecker2022psychological} write, in a section titled ``Drivers of false beliefs'' (with citations removed):
+
+\begin{quote}
+Overall belief in news headlines is higher when the news headlines complement the reader's worldview. Political partisanship can also contribute to false memories for made-up scandals. However, difficulties discerning true from false news headlines can also arise from intuitive (or ‘lazy’) thinking rather than the impact of worldviews. 
+\end{quote}
+
+Misinformation literature reviews also include concepts that come from the Loftus Community. For example, ``What Do We Study When We Study Misinformation? A Scoping Review of Experimental Research (2016-2022)''~\cite{murphyWhatWeStudy2023}, a literature review in the \textit{Harvard Kennedy School Misinformation Review}, writes:
+
+\begin{quote}
+Our review investigates the methods used in misinformation research since interest in so-called ``fake news'' spiked in the wake of the 2016 U.S. presidential election and the Brexit referendum vote. [H]ere we address a simple question: what do we study when we study misinformation?
+\end{quote}
+
+This journal is explicitly operating in the post-2016 paradigm. Both our community detection schemes put this paper in the Loftus Community, showing that, via both its citations and its authorship connections, the Loftus Community has deep ties to the post-2016 paradigm writ large. Beyond that, the paper appears the \textit{Harvard Kennedy School Misinformation Review}, a post-2016 paradigm journal. Were the Loftus Community scholarship separate from post-2016 misinformation scholarship, then it would not appear in this journal. Further, the paper, while explicitly operating in the post-2016 paradigm, breaks down a list of common ``outcomes'' of misinformation, in which it includes ``false memories.'' That a post-2016 misinformation journal has a literature review dealing in Loftus Community concepts shows its integration.
+
+For a more zoomed out perspective, Table~\ref{table:1432} contains examples of Loftus Community papers that fuse the two paradigms, further showing how intertwined these two conceptions of misinformation have become.
 
 We can also follow Loftus's own work to see how the Loftus Community's conception of misinformation and the post-2016 paradigm have become increasingly intertwined. In a paper titled ``From Primary to Presidency: Fake News, False Memory, and Changing Attitudes in the 2016 Election,'' Loftus is a co-author in an example of the older paradigm intertwined with the new one~\cite{grady_primary_2023}. From their abstract:
 
@@ -396,6 +427,7 @@ We can also follow Loftus's own work to see how the Loftus Community's conceptio
 \end{quote}
 
 This is a classic Loftus community experimental setup, but merging with the new language of fake news and data-gathering through clickwork services, a common practice in Computer Science research.
+
 
 \section{Discussion}
 \label{discussion}
@@ -406,7 +438,7 @@ With one major caveat, which is the principle subject of this paper, the results
 In the case of misinformation, disinformation, and fake news, it also appears as if different strands of literature have developed quite independently of each other. The result is a rather scattered body of work.
 \end{quote}
 
-We found, in agreement with the above, that these big communities of papers mostly did not exist before 2016. This also agrees with many other reviews and histories, many of which explicitly link the concept to social media, even when they gesture broadly to vague historical context~\cite{donovan_express_2025,perez-escolar_systematic_2023,miro-llinares_misinformation_2023, faedda_fake_2024}. These short passages tend to take for granted the concept of misinformation itself, operating exclusively within the paradigm. \citet{faedda_fake_2024} give us a typical example (reproduced with citations removed):
+We found, in agreement with the above, that these big communities of papers mostly did not exist before 2016. This also agrees with many other reviews and histories, many of which explicitly link the concept to social media, even when they gesture broadly to vague historical context~\cite{donovan_express_2025,perez-escolar_systematic_2023,miro-llinares_misinformation_2023}. These short passages tend to take for granted the concept of misinformation itself, operating exclusively within the paradigm. \citet{schincariol_fake_2024} give us a typical example (reproduced with citations removed):
 
 \begin{quote}
     Although misinformation (i.e., information that is erroneous or misleading) can circulate exceedingly fast due to advances in social technologies and large-scale information cascades, the roots of fake news go back to the days before the Printing Revolution, when word-of-mouth was the primary method of news transmission. 
@@ -432,8 +464,11 @@ Social media platforms such as YouTube and Twitter provide direct access to an u
 
 This is a major departure from \citet{mcluhan_understanding_media_1964}'s ``the medium is the message.'' Similarly, whereas \citet{williamsTelevisionTechnologyCultural2004} took great pains to thoroughly describe and theorize the many design decisions that went into television, we have yet to read a comparable account to, for example, the Twitter user experience in misinformation literature, though other researchers have brought this line of work to the study of social media~\cite{scharlachVALUEAFFORDANCESSOCIAL2023}. When misinformation researchers do talk about social media as active agents, not just as a passive conduit for pseudo-direct interactions, they often discuss the platforms as potential collaborators in stopping misinformation, like, for example, developing tools to detect it~\cite{broda_misinformation_2024}. There is rarely mention of the legions of designers, engineers, product managers, etc. that designed social media to work the way it does, or the reasons that they did so. Upon encountering social media companies solely through misinformation literature, one might think that their role is limited to passively waiting for academics to find a technical solution to misinformation, probably some sort of detector, but perhaps also some kind of media literacy training program.
 
-Despite its emphasis on social media, the post-2016 misinformation paradigm looks less like media theory and more like the Loftus community's psychological research. There are modern scholars that continue the tradition of media research on social media~\cite{eichhornContent2022, scharlachVALUEAFFORDANCESSOCIAL2023}, but one rarely finds references to it. Instead, misinformation research focuses on the content, sources, and consumers of misinformation, not its context, cultural form, or structural factors. It is probably no coincidence that there is a parallel here with social media database design, whose schema are also comprised of those same objects, a resonance we hope to explore in future work. In short, when compared to misinformation effect research, there is a change in emphasis from cognition to the misinformation itself, along with an increase in scale, but the core model is recognizable. 
-% On a theoretical level, the core model of misinformation effect research was taken from the social processes of the Satanic panic. Their research attempts to isolate and understand the false memories that can be implanted by leading questions from police investigators or recovered memory therapists. In its new context, the model loses that grounding.
+Despite its emphasis on social media, the post-2016 misinformation paradigm looks less like media theory and more like the Loftus community's psychological research. There are modern scholars that continue the tradition of media research on social media~\cite{eichhornContent2022, scharlachVALUEAFFORDANCESSOCIAL2023}, but one rarely finds references to it. Instead, misinformation research focuses on the content, sources, and consumers of misinformation, not its context, cultural form, or structural factors.
+
+Similarly, knowledge is simplifeid into a binary. As \citet{broda_misinformation_2024} writes in their literature review: ``Within this body of work, knowledge has generally been conceptualized as a dichotomy where individuals are either informed or uninformed.''
+
+In short, when compared to misinformation effect research, there is a change in emphasis from cognition to the misinformation itself, along with an increase in scale, but the core model is, if not recognizable, then at least compatible. This, we argue, gives theoretical cover to untenable simplifying assumptions. In much of the research discussed herein, especially pre-2016, true and false are laboratory conditions, under full control of researchers. This condition breaks down as phenomena leave the lab, and nowhere more than in political debate. 
 
 On a practical level, researchers within the misinformation paradigm commit themselves to evaluating individual pieces of (mis)information, a theoretical commitment that becomes difficult to reconcile with the scale of social media. As a result, researchers employ simplifying assumptions. For example, they often define misinformation as a social media post that includes links to known unreliable sources~\cite{flaminoPoliticalPolarizationNews2023, bovetInfluenceFakeNews2019, hanMeasuringCoevolutionOnline2025, guessExposureUntrustworthyWebsites2020}, and often with a note on how this is a common choice in the literature, e.g., ``Following
 previous research, we used a domain-level approach to measurement''~\cite{guessExposureUntrustworthyWebsites2020}. 
@@ -451,18 +486,27 @@ Second, this model assumes that everything unreliable sources say is untrue. Thi
 
 \begin{quote}
     When there is no compelling reason to suppress a fact, tell it. [...] Aside from considerations of military security, the only reason to suppress a piece of news is if it is unbelievable [...] When the listener catches you in a lie, your power diminishes [...] For this reason, never tell a lie which can be discovered.
-\end{quote}
+  \end{quote}
 
 If researchers wish to study how it is that the public can be deceived, or at least dishonestly influenced, their simplifying assumptions probably ought not dismiss the actual practices of those who do public relations or military propaganda, who operate in the chasm between true and false, rather than at its poles. Similarly, the more likely that a piece of misinformation is to be believed, the more difficult it necessarily is to detect as misinformation. People do not like being fooled, purposefully or otherwise. If untenable theoretical commitments force misinformation scholars to make these simplifying assumptions, then they risk focusing their inquiry precisely on the least salient part of the phenomenon.
 
-To be clear, our argument is not that the post-2016 misinformation paradigm inherits exclusively from the Loftus community. As we discussed in Section~\ref{intro}, there are clearly other threads, most notably public health, that came together to forge this new paradigm in the specific historical context under which it came to be. In future work, we hope to elaborate on these other factors that shaped the paradigm.
+To be clear, our argument is not that the post-2016 misinformation paradigm inherits exclusively from the Loftus community. As we discussed in Section~\ref{intro}, there are many other threads that went into making the concept, most notably public health, all of which came together to forge this new paradigm in a specific historical context. In future work, we hope to elaborate on these other factors that shaped the paradigm.
 
-For now, we argue that the Loftus Community's influence gives theoretical cover to untenable simplifying assumptions. In much of its research, especially pre-2016, true and false are laboratory conditions, under full control of researchers. This condition breaks down as phenomena leave the lab, and nowhere more than in political debate.
-
-\subsection{History}
+\subsection{History: The Satanic panic}
 \label{history}
 
-To better understand these theoretical commitments, their provenance, and their context, we must briefly summarize the Satanic panic. Though many of the cultural threads that formed the Satanic panic already existed~\cite{emerson2024unmask}, its mainstream history begins in 1980, when Michelle Smith co-authored \textit{Michelle Remembers} with her psychiatrist and soon-to-be-husband, Lawrence Pazder. In it, she recounts her gruesome experience being tortured at the hands of a Satanic cult as a very young girl, memories that, until recently, she had repressed. Pazder had used modern psychiatric techniques to help her recover these lost memories. These stories turned out to be grotesque fabrications, but the book, along with its credulous media coverage, triggered what became known as the Satanic panic, in which innocent daycare workers, teenagers who liked hard rock, and others were convicted of ritual child abuse~\cite{hearst_qanon_2022,shewan_conviction_2015}.
+As discussed in Section~\ref{intro}, misinformation papers often contain a brief history. Some examples include:
+
+\begin{itemize}
+\item ``The spread of misinformation is not new, dating back at least to the early days of printing.''~\cite{wangSystematicLiteratureReview2019}
+  \item ``Fake news has existed for a very long time, much before their wide circulation became facilitated by the invention of  the printing press.''~\cite{aimeurFakeNewsDisinformation2023a}
+\item ``Proliferation of misinformation has only accelerated with modern technological innovations–from the printing press to radio, television, and now the Internet.''~\cite{reuterCombatingInformationWarfare2025}
+\item ``[I]n the 6th century A.D. Procopius of Caesarea used the dissemination of false information to discredit the Emperor Justinian. The invention of the printing press and the simultaneous spread of literacy made the wider dissemination of information possible.''~\cite{gerbinaScienceDisinformationProblem2021}
+\end{itemize}
+
+In this section, we hope to expand the field's understanding of its own history by discussing the Satanic panic.
+
+Though many of the cultural threads that formed the Satanic panic already existed~\cite{emerson2024unmask}, its mainstream history begins in 1980, when Michelle Smith co-authored \textit{Michelle Remembers} with her psychiatrist and soon-to-be-husband, Lawrence Pazder. In it, she recounts her gruesome experience being tortured at the hands of a Satanic cult as a very young girl, memories that, until recently, she had repressed. Pazder had used modern psychiatric techniques to help her recover these lost memories. These stories turned out to be grotesque fabrications, but the book, along with its credulous media coverage, triggered what became known as the Satanic panic, in which innocent daycare workers, teenagers who liked hard rock, and others were convicted of ritual child abuse~\cite{hearst_qanon_2022,shewan_conviction_2015}.
 
 A full account of the panic is out of scope for this paper. However, in order to illustrate the continuity of both misinformation scholarship and the cultural phenomena that motivated it, we will briefly discuss the McMartin Preschool trials, one of its most infamous incidents. In one of the longest and most expensive trials in US history, the school's owners and staff were accused of ritually abusing of hundreds of children as part of their Satanic worship~\cite{Reinhold1990LongestTrial, linderMcMartinPreschoolAbuse2007}. The police investigation began with the report of one parent, after which they sent a letter to the 200 families at the school asking for information. The letter was shockingly explicit, saying that their children might have been victims of sexual abuse, outlining the potential abuse in some detail, adding that they may have been photographed, and asking parents for any additional information~\cite{Reinhold1990LongestTrial}. This set off a chain of events that elicited numerous false confessions from children which began with the parents and ended with the police systematically coercing confessions from many of the supposed victims~\cite{Schreiber2006Suggestive}. 
 
@@ -498,18 +542,23 @@ Fourth, in both instances, there was widespread social concern that powerful mal
 
 Many of the papers in our database warn of democracy under threat, or of distrust in science and/or institutions. Some authors argue that misinformation and distrust in institutions are linked~\cite{akyuz_impact_2021}, or that misinformation causes distrust in institutions~\cite{stetka_have_2025}. To our knowledge, it is much less common to question whether our institutions have earned the public trust, and, if not, how our institutions ought to behave in moments of contention for epistemic authority. 
 
-In the history of misinformation, we see the social role of science, in both its successes and its failures, as we do those of some of the most important institutions in our society, most notably those in law enforcement. Scientific techniques gave us \textit{Michelle Remembers}, and skeptics in the scientific community took to testing whether these memory techniques were indeed reliable. Lest anyone think that this story is a simple one of the scientific method working as intended, one in which dispassionate scientists debunk a bad hypothesis, the way that science is often said to work, Loftus is a controversial figure. In her career as a public intellectual, she has, for example, provided expert testimony on the unreliability of memories for Harvey Weinstein's~\cite{press_harvey_2020}, Ted Bundy's~\cite{marsh_how_2012}, and Ghislaine Maxwell's~\cite{news_ghislaine_2021} defenses. 
+As we saw in Section~\ref{history}, it is impossible to understand the Satanic panic without understanding the failures of law enforcement and the media. The police played a vital role in triggering the McMartin Preschool trials, as did the mainstream media, which spread fabricated tales of abuse. Many misinformation papers take for granted that governmental or mainstream media are reliable sources, and that a core part of the phenomenon is the public's unwillingness to listen to them~\cite{ruiziglesias2026stop}. 
+
+Looking within the scientific community, the history of misinformation highlights social functions of science, in both its successes and its failures. Scientific techniques gave us \textit{Michelle Remembers}, and skeptics in the scientific community took to testing whether these memory techniques were indeed reliable. Lest anyone think that this story is a simple one of the scientific method working as intended, one in which dispassionate scientists debunk a bad hypothesis, Loftus is a controversial figure. In her career as a public intellectual, she has, for example, provided expert testimony on the unreliability of memories for Harvey Weinstein's~\cite{press_harvey_2020}, Ted Bundy's~\cite{marsh_how_2012}, and Ghislaine Maxwell's~\cite{news_ghislaine_2021} defenses. 
 
 Going beyond Loftus, though recovered memory therapies are now debunked, the ``Memory Wars'' are not definitively settled~\cite{otgaarReturnRepressedPersistent2019}, and, as the scientific debate goes on, innocent people's lives have been shattered by the ideas it generated~\cite{shewan_conviction_2015}. As \citet{porter_how_2009} puts it, ``The role of the sciences in regard to public issues of all kinds has never been more encompassing.'' As we have seen, juries depend on scientists to know if witnesses are reliable, and psychiatric theories are deployed on patients seeking help in their most vulnerable moments, sometimes to disastrous effect. This makes ``the divide between technical science and political opinion is highly unstable''~\cite{porter_how_2009}.
+
 
 To that end, searching for the regex \texttt{.*[ -]detect.*} returns 1500 abstracts in our database, because misinformation detection is a popular idea in the scientific literature~\cite{broda_misinformation_2024}, one that would necessarily rely on social media companies for its implementation. This research places science in a technical role at the interstices of politically-charged social functions, one that once again has historical parallels, this time in Loftus's expert testimony in the courtroom. 
 
 We mention Loftus's work on legal defenses not to criticize her (to the contrary, the primary author of this paper has found her work, on the whole, compelling), but to illustrate the complex role of the scientist in public life. Despite the recent success enjoyed by its opponents, to speak with the authority of science is still to wield considerable power. 
 
-We hope, then, that in contextualizing post-2016 misinformation research, we encourage a more misinformation researchers to expand their inquiries. Specifically, we hope that further research becomes more critical of its framework, and we hope that future inquiries might broaden to interrogate the role of institutions, even including science itself. 
+We hope that in contextualizing post-2016 misinformation research, we can encourage a more misinformation researchers to expand their inquiries. Specifically, we hope that further research becomes more critical of its framework, and that future inquiries might broaden its conception of its phenomenon.
 
 \subsection{Limitations}
 \label{limitations}
+
+This paper paints with a broad brush. Due to the sheer volume of misinformation research, we cannot do justice to the many variations of the framework found throughout the literature. We have attempted to give an accurate account of the mainstream research by, whenever possible, anchoring our analysis in literature reviews. In this, we are particularly indebted to \citet{broda_misinformation_2024,donovan_express_2025}.
 
 With the exception of citations, all our data comes from a Scopus export. Much computational social science work relies on data derived from opaque, proprietary systems, and therefore risks systematic distortion~\cite{poudelCuratedRealitiesIntersection2025}. In our case, Scopus's search is opaque to us. Our arguments, however, rely on the existence of the data, especially the pre-2016 data, not necessarily its completeness. 
 

@@ -1,5 +1,4 @@
 #!/bin/bash
-set -e
 
 rm -rf citations-img misc-img network-img term_frequency-img
 
