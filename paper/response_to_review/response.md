@@ -30,7 +30,7 @@ Second, and more fundamentally, if the conceptual inheritance is located at the 
 
 ## Author response
 
-We agree that there are many other strands of research that have gone into making the misinformation paradigm. Our introduction emphasizes this fact, and we have further clarified. In particular, we have further emphasized this point at the end of our discussion about the misinformation concept, in the discussion.
+We agree that there are many other strands of research that have gone into making the misinformation paradigm. Our introduction emphasizes this fact, and we have further clarified this point throughout the paper.
 
 ## Reviewer comment
 
@@ -40,7 +40,7 @@ This also exposes a deeper problem with the lineage claim. Once you look past th
 
 We greatly appreciate this excellent and thoughtful feedback. In our initial paper, we noted briefly in our Results section that "Post-2016 misinformation research has studied the effects of fake news on memory or belief formation enough that there is at least one literature review on that specific subtopic." This clearly needed further emphasis.
 
-In this iteration, we expand to include a second literature review from the *Harvard Kennedy School Misinformation Review*, which cites Loftus, is in the Loftus Community via both its citations and authors, and is working explicitly in the post-2016 paradigm with dealing with Loftus concepts. We also added Table II, which shows Loftus Community papers as they increasingly merge into the post-2016 paradigm.
+In this iteration, we greatly expand this discusion. It now includes, for example, a second literature review from the *Harvard Kennedy School Misinformation Review*, which cites Loftus, is in the Loftus Community via both its citations and authors, and is working explicitly in the post-2016 paradigm with dealing with Loftus concepts. We also added much more work showing how Loftus Community papers increasingly merge into the post-2016 paradigm.
 
 ## Reviewer comment
 
@@ -52,7 +52,7 @@ This is a reasonable tool for some purposes but is the wrong tool for the stated
 
 ## Author response
 
-We agree and have incorporated this into our methods. We now use both citations and authorship networks, and they both give similar results.
+Earlier drafts of the paper included both authorship and citations networks, but we removed the citations communities for length, clearly in error. We have added the citation networks back in, and we now do the two community detections side by side. We greatly appreciate this feedback.
 
 ## Reviewer Comment
 
@@ -76,7 +76,9 @@ Therefore, I do not find this argument compelling.
 
 ## Author response
 
-That comment is part of a discussion on the ontology of the misinformation paradigm, and specifically how it relates to social media companies. Our paper takes two historical threads, which are, in reality, two sides of the same coin: the history of the term itself, and the history of the Satanic panic. We argue that both have important and mutually reenforcing lessons for misinformation scholarship today. We have therefore expanded our Discussion and Conclusion to claritfy the purpose of these sections.
+That comment is part of a discussion on the ontology of the misinformation paradigm, and specifically how it relates to social media companies. Our paper takes two historical threads, which are, in reality, two sides of the same coin: the history of the term itself, and the history of the Satanic panic. We argue that both have important and mutually reenforcing lessons for misinformation scholarship today. 
+
+In this iteration, we have greatly expanded our Discussion and Conclusion sections to clarify their purpose. We have also updated the introduction to better signpost this through line.
 
 
 ## Reviewer comment
@@ -87,7 +89,7 @@ The section closes with the authors second mention of of Loftus to note that the
 
 ## Author response 
 
-This section is not intended to support the paper's central claim. Instead, it is intended to show how misinformation paradigm papers make untenable theoretical commitments, like the domain-level simplifications, and how these theoretical commitments would have stymied attempts to understand the historical phenomena discussed. We have expanded our discussion in the Conclusion to make this more explicit.
+This section is not intended to support the paper's central claim. Instead, it is intended to show how misinformation paradigm papers make untenable theoretical commitments, like the domain-level simplifications, and how these theoretical commitments would have stymied attempts to understand the historical phenomena discussed. As in the previous response, we have expanded our discussion in the Conclusion to make this more explicit.
 
 # Reviewer 2 
 
@@ -101,13 +103,13 @@ To address this, the authors need to define what constitutes evidence of intelle
 
 ## Author response
 
-This is excellent feedback and well taken. We have updated the paper in several ways to address it.
+This is well taken. We have updated the paper in several ways to address it.
 
-We extended our discussion in the Results section to include many more examples of the Loftus Community and post-2016 misinformation research intermingling concepts. We have added further analysis of citations to show that authors with Pscyhology affiliations dominate the citation counts. There is also now a table (Table II) that contains many examples of Loftus Community papers as the concept is increasingly fused with the post-2016 paradigm. 
+We greatly expanded our discussion in the Results section to include many more examples of the Loftus Community and post-2016 misinformation research intermingling concepts. We have added further analysis of citations to show that authors with Pscyhology affiliations dominate the citation counts. There is also now a table (Table II) that contains many examples of Loftus Community papers as the concept is increasingly fused with the post-2016 paradigm. 
 
 Similarly, we have included further discussions of literature reviews working explicitly in the post-2016 paradigm which deal with Loftus concepts, including one in the *Harvard Kennedy School Misinformation Review*.
 
-Finally, we rewrote the last two paragraphs of Section IVA to mor clearly state that the lineage is but one of many. We hope that it is now clear that our claim is not that post-2016 research descends directly from the Loftus Community, but rather than the Loftus Community is one of many strands of research that have interwoven to make the post-2016 paradigm. 
+Finally, we have, throughout the paper, more clearly emphasized that any lineage is but one of many. We hope that it is now clear that our claim is not that post-2016 research descends directly from the Loftus Community, but rather than the Loftus Community is one of many strands of research that have interwoven to make the post-2016 paradigm. 
 
 ## Reviewer comment
 
@@ -115,9 +117,7 @@ Methodologically, I have some questions. The authors quantitatively analyze Scop
 
 ## Author response
 
-Our original data did go back to 1970  but we cut to 2011 because the graphs were more readable. This was a mistake, and we greatly appreciate your feedback.
-
-The current iteration returns to using data from 1970--2023. For the community detection, we cut at 2011 again; otherwise the graphs do become impossible to decipher, but we now clarify this point, which was missing in the previous version.
+Our original data did go back to 1970  but we cut to 2011 because the graphs were more readable. This was a mistake, and we greatly appreciate your feedback. The current iteration returns to using data from 1970--2023. For the community detection, we cut at 2011 again; otherwise the graphs do become impossible to decipher, but we now clarify this point, which was, in retrospect, an obvious omission in the previous version.
 
 
 ## Reviewer comment
@@ -130,7 +130,7 @@ I don’t expect the authors to redo their analysis with these additional terms.
 
 ## Author response
 
-Well taken and we have expanded our Limitations section to cover this. However, we do believe that it is appropriate to focus on the term misinformation, as it is the term that has most come to encompass this phenomenon. For example, *Harvard Kennedy School Misinformation Review* chose the term for their journal name. Even the post linked here uses "misinformation" in the URL and as the anchoring concept.
+This point is well taken and we have expanded our Limitations section to cover this. However, we do believe that it is appropriate to focus on the term misinformation, as it is the term that has most come to encompass this phenomenon. For example, *Harvard Kennedy School Misinformation Review* chose the term for their journal name. Even the post linked here uses "misinformation" in the URL and as the anchoring concept.
 
 # Reviewer comment
 
@@ -138,7 +138,7 @@ The community detection element of the paper needs some refinements. As I unders
 
 ## Author response
 
-This is excellent feedback, and this is actually work that we had already done, but removed for length, clearly in error. We have added the citation networks back in, and we now do the two community detections side by side. The Loftus community does in fact emerge independently in both.
+This actually work that we had already done, but removed for length, clearly in error. We have added the citation networks back in, and we now do the two community detections side by side. The Loftus community does in fact emerge independently in both, which we agree makes the claim much more compelling.
 
 ## Reviewer comment
 The authors should clarify whether there is temporal leakage in the community construction. My understanding is that the network is constructed over the entire 2011–2023 corpus. This seems to mean that the communities are detected on full network, and those community memberships are then plotted backward through time. If so, papers published before 2016 can be grouped partly because of author connections that arise after 2016. That would complicate claims that the analysis independently discovers pre-2016 communities. If this interpretation of the procedure is correct, would it be helpful to construct the networks using only information available through year t, or at minimum conducting such an analysis as a robustness check. The manuscript needs to make the temporal construction explicit.
@@ -153,7 +153,7 @@ The historical interpretation involving the Satanic panic seems to go beyond the
 
 ## Author response
 
-This is excellent feedback and we have cut that paragraph and rewritten parts of this section to state more clearly what we meant to say. Our concern is that in the misinformation effect research, true and false are laboratory conditions and/or judicial determinations. In many of the questions that the field faces today, this binary is less appropriate, but its previous success might provide theoretical cover for such simplifications.
+We agree that this was poorly articulated and thank you for such close reading. We have cut that paragraph and heavily rewritten parts of this section to state more clearly what we meant to say. Our concern is that in the misinformation effect research, true and false are laboratory conditions and/or judicial determinations. In many of the questions that the field faces today, this binary is less appropriate, but its previous success might provide theoretical cover for such simplifications.
 
 ## Reviewer comment
 
@@ -161,7 +161,7 @@ Section IV argues that misinformation research tends to overlook platforms' poli
 
 ## Author response
 
-We have updated our Discussions and Conclusions to try and more clearly articulate the through line and purpose of our critique. 
+We have updated our Discussion and Conclusion to more clearly articulate the through line and purpose of our critique. 
 
 ## Reviewer comment
 
@@ -169,4 +169,4 @@ Again, there is a strong paper here. I recommend for publication in QSS if the a
 
 ## Author response
 
-Thank you again for your feedback. We have enjoyed addressing at least some of the key issues, hopefully even more than that. We look forward to any further comments you might have.
+Thank you again for your thorough and thoughtful feedback. We believe the current version is much improved because of it. We look forward to any further comments that you might have.
